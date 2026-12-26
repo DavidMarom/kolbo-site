@@ -494,11 +494,114 @@ pre:focus-visible {
   outline-color: var(--cream);
 }
 
+/* The install guide */
+
+.contents,
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 38em;
+  margin: 0;
+  padding-inline-start: 1.6em;
+}
+
+.contents {
+  gap: 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.contents a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.steps li {
+  padding-inline-start: 6px;
+}
+
+.contents ::marker,
+.steps ::marker {
+  color: var(--action);
+  font-weight: 700;
+}
+
+/* The name of a button or a field, as it's written on the screen. */
+.ui {
+  font-weight: 700;
+}
+
+.steps code,
+.variables code,
+.problems code,
+.bay p code {
+  overflow-wrap: anywhere;
+}
+
+.sample {
+  max-width: 46em;
+}
+
+.sample pre {
+  padding-block-end: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sample mark {
+  white-space: nowrap;
+  color: var(--mustard);
+  background: none;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 46em;
+  padding: clamp(20px, 2.4vw, 32px);
+  background: var(--cream);
+  border-radius: 18px;
+}
+
+.note h3 {
+  font-size: 1.5rem;
+}
+
+.variables,
+.problems {
+  max-width: 54em;
+  margin: 0;
+}
+
+.variables > div,
+.problems > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+  gap: 4px 28px;
+  padding-block: 16px;
+  border-block-start: 3px solid var(--cream);
+}
+
+.variables dt,
+.problems dt {
+  font-weight: 700;
+}
+
+.variables dd,
+.problems dd {
+  margin: 0;
+}
+
 @media (max-width: 760px) {
   .split,
   .split.flip,
   .themes,
-  .columns {
+  .columns,
+  .variables > div,
+  .problems > div {
     grid-template-columns: minmax(0, 1fr);
   }
 
