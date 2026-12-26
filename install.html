@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת כלבו על Vercel עם Neon: מדריך צעד אחר צעד</title>
+<meta name="description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ומגדירים את משתני הסביבה.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="התקנת כלבו על Vercel עם Neon: מדריך צעד אחר צעד">
+<meta property="og:description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ומגדירים את משתני הסביבה.">
+<meta property="og:url" content="https://kolbo-site.vercel.app/install.html">
+<meta property="og:image" content="https://kolbo-site.vercel.app/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="הלוגו של כלבו והכותרת: חנות אונליין בעברית, בקוד פתוח">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kolbo-site.vercel.app/install.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="preload" href="fonts/fredoka-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="site-header">
+  <a class="logo" href="/" aria-label="כלבו, לדף הבית"><img src="images/logo.svg" alt="" width="726" height="330"></a>
+  <nav aria-label="ניווט ראשי">
+    <a class="wide" href="/#themes">עיצוב</a>
+    <a href="/#features">מה יש בפנים</a>
+    <a href="install.html" aria-current="page">התקנה</a>
+    <a class="wide" href="https://github.com/DavidMarom/kolbo">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="bay bay-right first">
+    <h1>להתקין את כלבו על Vercel</h1>
+    <p>בסוף המדריך תהיה לכם חנות באוויר, עם מסד נתונים משלה. לא צריך לכתוב קוד. צריך חשבון ב-<a href="https://github.com/signup">GitHub</a>, ב-<a href="https://console.neon.tech">Neon</a> וב-<a href="https://vercel.com/signup">Vercel</a>.</p>
+    <p>המסלול החינמי של Vercel מיועד <a href="https://vercel.com/legal/terms">לשימוש אישי ולא מסחרי</a>. לחנות שמוכרת צריך מסלול Pro.</p>
+    <ol class="contents">
+      <li><a href="#database">פותחים מסד נתונים ב-Neon</a></li>
+      <li><a href="#connection">מעתיקים את מחרוזת החיבור</a></li>
+      <li><a href="#deploy">פורסים את הקוד על Vercel</a></li>
+      <li><a href="#variables">מגדירים את משתני הסביבה</a></li>
+      <li><a href="#check">בודקים ונכנסים לניהול</a></li>
+    </ol>
+  </section>
+
+  <section class="bay bay-left" id="database">
+    <h2>1. פותחים מסד נתונים ב-Neon</h2>
+    <p>כאן יישמרו המוצרים, ההזמנות וההגדרות של החנות.</p>
+    <ol class="steps">
+      <li>נכנסים ל-<a href="https://console.neon.tech">Neon Console</a> ולוחצים על <span class="ui" lang="en" dir="ltr">New Project</span>.</li>
+      <li>נותנים שם לפרויקט, למשל <code dir="ltr">kolbo</code>.</li>
+      <li>תחת <span class="ui" lang="en" dir="ltr">Region</span> בוחרים <span class="ui" lang="en" dir="ltr">AWS Europe (Frankfurt)</span>.</li>
+      <li>משאירים את <span class="ui" lang="en" dir="ltr">Postgres database</span> מסומן. שאר השירותים לא נחוצים לכלבו.</li>
+      <li>לוחצים על <span class="ui" lang="en" dir="ltr">Create project</span>.</li>
+    </ol>
+    <div class="note">
+      <h3>שימו לב לאזור</h3>
+      <p>כלבו רצה ב-Vercel בפרנקפורט, ומסד נתונים רחוק יאט כל עמוד בחנות. אי אפשר להחליף אזור אחרי שהפרויקט נוצר. אם נבחר אזור אחר, הכי פשוט לפתוח פרויקט חדש עכשיו, כשהמסד עוד ריק.</p>
+    </div>
+  </section>
+
+  <section class="bay bay-right" id="connection">
+    <h2>2. מעתיקים את מחרוזת החיבור</h2>
+    <p>מחרוזת החיבור (connection string) היא הכתובת של מסד הנתונים, יחד עם שם המשתמש והסיסמה.</p>
+    <ol class="steps">
+      <li>בתוך הפרויקט ב-Neon לוחצים על <span class="ui" lang="en" dir="ltr">Connect</span>. נפתח חלון בשם <span class="ui" lang="en" dir="ltr">Connect to your branch</span>.</li>
+      <li>מוודאים שהמתג <span class="ui" lang="en" dir="ltr">Connection pooling</span> דלוק. זאת ברירת המחדל.</li>
+      <li>מעתיקים את המחרוזת כולה ושומרים אותה בצד לשלב הבא.</li>
+    </ol>
+    <p>היא נראית בערך כך:</p>
+    <div class="code sample">
+      <pre dir="ltr"><code>postgresql://USER:PASSWORD@ep-example-123456<mark>-pooler</mark>.<mark>eu-central-1</mark>.aws.neon.tech/neondb?sslmode=require</code></pre>
+    </div>
+    <p><code dir="ltr">-pooler</code> אומר שזאת הכתובת הנכונה: היא מחלקת חיבורים בין הרבה גולשים בבת אחת. <code dir="ltr">eu-central-1</code> הוא פרנקפורט.</p>
+    <div class="note">
+      <h3>המחרוזת היא סוד</h3>
+      <p>מי שמחזיק בה יכול לקרוא ולמחוק את כל נתוני החנות. מדביקים אותה רק ב-Vercel, ולא בקוד או ב-GitHub.</p>
+    </div>
+  </section>
+
+  <section class="bay bay-left" id="deploy">
+    <h2>3. פורסים את הקוד על Vercel</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/DavidMarom/kolbo/fork">יוצרים עותק (fork) של כלבו</a> בחשבון ה-GitHub שלכם.</li>
+      <li>פותחים <a href="https://vercel.com/new">פרויקט חדש ב-Vercel</a>, מחברים את חשבון ה-GitHub ובוחרים את העותק שיצרתם.</li>
+      <li>משאירים את הגדרות הבנייה כמו שהן. הן כבר כתובות בקוד.</li>
+      <li>לפני שפורסים, מוסיפים תחת <span class="ui" lang="en" dir="ltr">Environment Variables</span> את שלושת <a href="#variables">משתני החובה שבשלב 4</a>.</li>
+      <li>לוחצים על <span class="ui" lang="en" dir="ltr">Deploy</span> ומחכים שהבנייה תסתיים. הטבלאות במסד הנתונים נוצרות לבד.</li>
+    </ol>
+    <div class="note">
+      <h3>יש גם דרך קצרה</h3>
+      <p>בפריסה בלחיצה אחת Vercel מעתיקה את הקוד, פותחת בעצמה מסד נתונים ב-Neon ומבקשת רק מייל וסיסמה לניהול. אם מופיעה בחירת אזור, בוחרים פרנקפורט.</p>
+      <a class="button" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo&amp;project-name=kolbo&amp;repository-name=kolbo&amp;env=ADMIN_EMAIL%2CADMIN_PASSWORD&amp;envDescription=The%20address%20and%20password%20that%20sign%20in%20to%20the%20Admin%20Panel.%20The%20password%20needs%20at%20least%2012%20characters.&amp;envLink=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo%23run-it-on-vercel&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D">פריסה בלחיצה אחת</a>
+    </div>
+  </section>
+
+  <section class="bay bay-right" id="variables">
+    <h2>4. מגדירים את משתני הסביבה</h2>
+    <p>לכל משתנה מדביקים את השם בדיוק כמו שהוא כתוב כאן, ולידו את הערך.</p>
+    <h3>חובה</h3>
+    <dl class="variables">
+      <div>
+        <dt><code dir="ltr">DATABASE_URL</code></dt>
+        <dd>מחרוזת החיבור שהעתקתם מ-Neon.</dd>
+      </div>
+      <div>
+        <dt><code dir="ltr">ADMIN_EMAIL</code></dt>
+        <dd>המייל שאיתו נכנסים לניהול החנות. לא נשלחים אליו מיילים.</dd>
+      </div>
+      <div>
+        <dt><code dir="ltr">ADMIN_PASSWORD</code></dt>
+        <dd>הסיסמה לניהול, 12 תווים לפחות. עם סיסמה קצרה יותר אי אפשר להיכנס. אין הגבלה על מספר הניחושים, אז כדאי סיסמה אקראית ממנהל סיסמאות.</dd>
+      </div>
+    </dl>
+    <h3>לתשלומים, אפשר גם אחר כך</h3>
+    <p>שלושת הערכים מגיעים מטרנזילה: מבקשים מהתמיכה מסוף ושירות API. עד שכולם מוגדרים, הקופה עובדת ומציגה הודעת שגיאה במקום טופס התשלום.</p>
+    <dl class="variables">
+      <div>
+        <dt><code dir="ltr">TRANZILA_TERMINAL</code></dt>
+        <dd>שם המסוף.</dd>
+      </div>
+      <div>
+        <dt><code dir="ltr">TRANZILA_APP_KEY</code></dt>
+        <dd>המפתח הציבורי של ה-API.</dd>
+      </div>
+      <div>
+        <dt><code dir="ltr">TRANZILA_SECRET</code></dt>
+        <dd>המפתח הסודי של ה-API.</dd>
+      </div>
+    </dl>
+    <div class="note">
+      <h3>שיניתם משתנה? פורסים מחדש</h3>
+      <p>ערך חדש נכנס לתוקף רק בפריסה הבאה. בפרויקט ב-Vercel פותחים את <span class="ui" lang="en" dir="ltr">Deployments</span>, לוחצים על שלוש הנקודות ליד הפריסה האחרונה ובוחרים <span class="ui" lang="en" dir="ltr">Redeploy</span>.</p>
+    </div>
+    <div class="note">
+      <h3>רק לחנות החיה</h3>
+      <p>Vercel פורסת גם גרסאות ניסיון של ענפים אחרים בקוד. כדי שהן לא יעבדו על הנתונים האמיתיים, פותחים בפרויקט את <span class="ui" lang="en" dir="ltr">Environment Variables</span> ומגבילים את <code dir="ltr">DATABASE_URL</code> ל-<span class="ui" lang="en" dir="ltr">Production</span>.</p>
+    </div>
+  </section>
+
+  <section class="bay bay-left last" id="check">
+    <h2>5. בודקים ונכנסים לניהול</h2>
+    <ol class="steps">
+      <li>פותחים את כתובת החנות שקיבלתם מ-Vercel ומוסיפים לה <code dir="ltr">/api/health</code>. התשובה <code dir="ltr">{"status":"ok"}</code> אומרת שהחנות מחוברת למסד הנתונים.</li>
+      <li>נכנסים ל-<code dir="ltr">/admin/sign-in</code> עם המייל והסיסמה שהגדרתם.</li>
+      <li>מוסיפים מוצר ראשון ושיטת משלוח, והחנות מוכנה להזמנות.</li>
+    </ol>
+    <h3>אם משהו לא עובד</h3>
+    <dl class="problems">
+      <div>
+        <dt>הפריסה נכשלה</dt>
+        <dd>פותחים אותה תחת <span class="ui" lang="en" dir="ltr">Deployments</span> וקוראים את סוף הלוג. אם השגיאה היא בחיבור למסד הנתונים, בודקים את <code dir="ltr">DATABASE_URL</code>.</dd>
+      </div>
+      <div>
+        <dt><code dir="ltr">/api/health</code> מחזיר <code dir="ltr">error</code></dt>
+        <dd>החנות לא מגיעה למסד הנתונים. מעתיקים שוב את המחרוזת מ-Neon, בשלמותה, ופורסים מחדש.</dd>
+      </div>
+      <div>
+        <dt>אי אפשר להיכנס לניהול</dt>
+        <dd>בודקים שהסיסמה באורך 12 תווים לפחות, ושפרסתם מחדש אחרי ששיניתם אותה.</dd>
+      </div>
+      <div>
+        <dt>במקום טופס התשלום יש שגיאה</dt>
+        <dd>חסר לפחות אחד משלושת המשתנים של טרנזילה.</dd>
+      </div>
+    </dl>
+    <p>נתקעתם במשהו אחר? <a href="https://github.com/DavidMarom/kolbo/issues">כתבו לנו ב-GitHub</a>, בלי סיסמאות ובלי מחרוזת החיבור.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="images/logo-on-dark.svg" alt="כלבו" width="726" height="330" loading="lazy">
+  <nav aria-label="קישורים נוספים">
+    <a href="https://kolbo-navy.vercel.app">חנות לדוגמה</a>
+    <a href="install.html">מדריך התקנה</a>
+    <a href="https://github.com/DavidMarom/kolbo">הקוד ב-GitHub</a>
+    <a href="https://github.com/DavidMarom/kolbo/blob/main/docs/v1-scope.md">מה בתוכנית</a>
+    <a href="https://github.com/DavidMarom/kolbo/blob/main/LICENSE">רישיון GPL-3.0</a>
+  </nav>
+</footer>
+
+</body>
+</html>
