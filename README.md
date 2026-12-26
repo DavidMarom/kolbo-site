@@ -8,9 +8,11 @@ The marketing site of [Kolbo](https://github.com/DavidMarom/kolbo), an open-sour
 npx serve .
 ```
 
-## Deploy it on Vercel
+## Deploy it
 
-[Import the repository](https://vercel.com/new) as a project of its own, apart from the Store's. Framework preset: Other. There is no build command and there are no environment variables.
+The site is the Vercel project `kolbo-site`, apart from the Store's, at <https://kolbo-site.vercel.app>. Every push to `main` deploys it. There is no build command and there are no environment variables.
+
+If the address changes, update the absolute addresses in the `<head>` of `index.html`.
 
 ## Change it
 
