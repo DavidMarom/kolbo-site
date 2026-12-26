@@ -20,6 +20,6 @@ If the address changes, update the absolute addresses in the `<head>` of `index.
 - The guide follows "Run it on Vercel" in [Kolbo's README](https://github.com/DavidMarom/kolbo#run-it-on-vercel), and names buttons as Neon and Vercel do. Update it when either changes.
 - `styles.css` holds the design. The stripes that run down the page are explained above `.bay`.
 - `images/` holds screenshots of a sample Store. Replace them when Kolbo's screens change.
-- The home page says what Kolbo can't do yet, under "מה עוד לא מוכן". Update it when that changes in [the scope](https://github.com/DavidMarom/kolbo/blob/main/docs/v1-scope.md).
+- The home page says what is coming next, under "בקרוב!". Update it when that is ready.
 
 The fonts in `fonts/` are under the SIL Open Font License, included beside them.
