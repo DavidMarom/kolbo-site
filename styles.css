@@ -1,0 +1,521 @@
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fredoka-hebrew-wght-normal.woff2") format("woff2");
+  unicode-range: U+20, U+2D, U+A0, U+307-308, U+5B0-5BC, U+5BE-5BF, U+5C1-5C2, U+5C7, U+5D0-5EA, U+5F3-5F4, U+20AA, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
+  unicode-range: U+20, U+2D, U+A0, U+307-308, U+5B0-5BC, U+5BE, U+5C1-5C2, U+5C7, U+5D0-5EA, U+5F2-5F4, U+20AA, U+FB2A-FB36, U+FB38-FB3C, U+FB3E, U+FB40-FB41, U+FB43-FB44, U+FB46-FB4B;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --brown: #6b2d1c;
+  --mustard: #f2a32c;
+  --orange: #e2502b;
+  --action: #b93a17; /* The orange, dark enough for white text. */
+  --ink: #3a170d;
+  --cream: #ffe9c7;
+
+  /* The stripes: width of one, gap, all three together, outer corner, distance from the page's edge. */
+  --stripe: clamp(8px, 2.4vw, 36px);
+  --corner: clamp(84px, 20vw, 290px);
+  --edge: clamp(8px, 2.2vw, 32px);
+  --gap: calc(var(--stripe) / 4);
+  --band: calc(var(--stripe) * 3 + var(--gap) * 2);
+  --gutter: clamp(20px, 5vw, 80px);
+}
+
+/* Whole pixels, so that no thin line shows where two bands meet. */
+@supports (width: round(1.5px, 1px)) {
+  :root {
+    --stripe: round(clamp(8px, 2.4vw, 36px), 4px);
+    --corner: round(clamp(84px, 20vw, 290px), 2px);
+    --edge: round(clamp(8px, 2.2vw, 32px), 1px);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 clamp(1.0625rem, 1.35vw, 1.1875rem) / 1.6 Rubik, Arial, sans-serif;
+}
+
+main {
+  isolation: isolate;
+  overflow-x: clip; /* The stripes run off both sides of the page. */
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: Fredoka, Rubik, Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+}
+
+h3 {
+  font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+}
+
+p {
+  max-width: 34em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brown);
+}
+
+a:hover {
+  color: var(--action);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 1;
+  padding: 10px 20px;
+  background: #fff;
+}
+
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
+
+/* Header and footer */
+
+.site-header,
+.site-footer,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.site-header,
+.site-footer {
+  justify-content: space-between;
+  gap: 8px 36px;
+  padding: 18px var(--gutter);
+}
+
+.site-header img {
+  width: auto;
+  height: clamp(40px, 4vw, 56px);
+}
+
+nav {
+  gap: 4px clamp(20px, 2.5vw, 36px);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+}
+
+.site-header nav a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+.site-footer {
+  margin-block-start: clamp(36px, 5vw, 72px);
+  padding-block: 32px;
+  background: var(--ink);
+}
+
+.site-footer img {
+  width: auto;
+  height: 48px;
+}
+
+.site-footer a {
+  color: var(--cream);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--cream);
+}
+
+/*
+ * The bays: every section sits in a bend of the logo's stripes. A bend is a rounded box that runs off
+ * one side of the page, with the stripes as inset shadows. Each section overlaps the one before it by
+ * one band, and the clip paths cut the shared band so that the stripes turn instead of crossing.
+ * The sides are physical (left and right), because the drawing doesn't follow the text direction.
+ */
+
+.bay {
+  --pad: clamp(36px, 5vw, 76px);
+  --curve-pad: calc(var(--band) + var(--edge) + clamp(14px, 4vw, 64px));
+  --joint: calc(var(--corner) * 2.5 + var(--edge) - 1px);
+  --corner-cut: calc(var(--corner) + 2px);
+  --band-cut: calc(var(--band) + 1px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.4vw, 48px);
+  margin-block-start: calc(var(--band) * -1);
+  padding-block: calc(var(--band) + var(--pad));
+  scroll-margin-block-start: calc(var(--band) * -1);
+}
+
+.bay::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  border-radius: var(--corner);
+  opacity: 0.999; /* Draws the stripes as one layer, so their cut edges stay clean. */
+  box-shadow:
+    inset 0 0 0 var(--stripe) var(--outer),
+    inset 0 0 0 calc(var(--stripe) + var(--gap)) #fff,
+    inset 0 0 0 calc(var(--stripe) * 2 + var(--gap)) var(--mustard),
+    inset 0 0 0 calc(var(--stripe) * 2 + var(--gap) * 2) #fff,
+    inset 0 0 0 var(--band) var(--inner);
+}
+
+.bay-right {
+  --outer: var(--brown);
+  --inner: var(--orange);
+  padding-right: var(--curve-pad);
+  padding-left: var(--gutter);
+}
+
+.bay-right::before {
+  right: var(--edge);
+  left: calc(var(--corner) * -1.5);
+  clip-path: polygon(
+    calc(100% - var(--corner-cut)) 0,
+    100% 0,
+    100% 100%,
+    var(--joint) 100%,
+    var(--joint) calc(100% - var(--band-cut)),
+    0 calc(100% - var(--band-cut)),
+    0 var(--band-cut),
+    calc(100% - var(--corner-cut)) var(--band-cut)
+  );
+}
+
+.bay-left {
+  --outer: var(--orange);
+  --inner: var(--brown);
+  padding-right: var(--gutter);
+  padding-left: var(--curve-pad);
+}
+
+.bay-left::before {
+  right: calc(var(--corner) * -1.5);
+  left: var(--edge);
+  clip-path: polygon(
+    0 0,
+    var(--corner-cut) 0,
+    var(--corner-cut) var(--band-cut),
+    100% var(--band-cut),
+    100% calc(100% - var(--band-cut)),
+    calc(100% - var(--joint)) calc(100% - var(--band-cut)),
+    calc(100% - var(--joint)) 100%,
+    0 100%
+  );
+}
+
+.bay.first {
+  margin-block-start: 0;
+}
+
+.bay.first::before {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--joint) 100%,
+    var(--joint) calc(100% - var(--band-cut)),
+    0 calc(100% - var(--band-cut))
+  );
+}
+
+.bay.last::before {
+  clip-path: polygon(
+    0 0,
+    var(--corner-cut) 0,
+    var(--corner-cut) var(--band-cut),
+    100% var(--band-cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+.bay > h2 + p {
+  margin-block-start: -16px;
+}
+
+/* Content */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.split.flip {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.split.flip .shot {
+  order: -1;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero .text {
+  gap: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 26px;
+  border: 3px solid var(--brown);
+  border-radius: 99px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  color: #fff;
+  background: var(--brown);
+}
+
+.button.primary {
+  color: #fff;
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.button.primary:hover {
+  background: var(--brown);
+  border-color: var(--brown);
+}
+
+/* Runs off the left edge of the page, where the bay is open. */
+.hero-shot {
+  width: calc(100% + var(--gutter));
+  max-width: none;
+  border: 3px solid var(--brown);
+  border-left: 0;
+  border-radius: 0 24px 24px 0;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.themes img {
+  width: 100%;
+  margin-block-end: 16px;
+}
+
+.themes img,
+.shot {
+  border: 3px solid var(--brown);
+  border-radius: 18px;
+}
+
+.themes p {
+  margin-block-start: 6px;
+}
+
+.shot {
+  padding: clamp(12px, 1.6vw, 22px);
+  overflow: hidden;
+  background: #fff;
+}
+
+.shot img {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.shot.wide-shot img {
+  max-width: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(36px, 4vw, 56px);
+}
+
+.columns > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.code {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: var(--cream);
+  background: var(--ink);
+  border-radius: 18px;
+}
+
+pre {
+  margin: 0;
+  padding: 22px 26px 78px;
+  overflow-x: auto;
+  scrollbar-color: var(--mustard) transparent;
+  scrollbar-width: thin;
+  font-size: 1rem;
+  line-height: 1.9;
+  text-align: left;
+}
+
+pre:focus-visible {
+  outline-color: var(--mustard);
+  outline-offset: -6px;
+  border-radius: 18px;
+}
+
+.code button {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  min-width: 104px;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--mustard);
+  border: 0;
+  border-radius: 99px;
+  font: 700 1rem Rubik, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.code button:hover {
+  background: var(--cream);
+}
+
+.code button:focus-visible {
+  outline-color: var(--cream);
+}
+
+@media (max-width: 760px) {
+  .split,
+  .split.flip,
+  .themes,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split.flip .shot {
+    order: 0;
+  }
+
+  /* Too small to read as a whole, so a phone shows the first columns. */
+  .wide-shot img {
+    aspect-ratio: 1 / 0.74;
+    object-fit: cover;
+    object-position: right;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header .wide {
+    display: none;
+  }
+}

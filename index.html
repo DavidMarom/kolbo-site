@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כלבו: חנות אונליין בעברית, בקוד פתוח</title>
+<meta name="description" content="פלטפורמת קוד פתוח לחנות אונליין בעברית. מתקינים אותה מ-GitHub על שרת שלכם או על Vercel, בלי דמי מנוי ובלי עמלה.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="כלבו: חנות אונליין בעברית, בקוד פתוח">
+<meta property="og:description" content="מתקינים מ-GitHub על שרת שלכם או על Vercel, בלי דמי מנוי ובלי עמלה.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="preload" href="fonts/fredoka-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="site-header">
+  <a class="logo" href="/" aria-label="כלבו, לדף הבית"><img src="images/logo.svg" alt="" width="726" height="330"></a>
+  <nav aria-label="ניווט ראשי">
+    <a class="wide" href="#themes">עיצוב</a>
+    <a href="#features">מה יש בפנים</a>
+    <a href="#install">התקנה</a>
+    <a class="wide" href="https://github.com/DavidMarom/kolbo">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="bay bay-right first">
+    <div class="split hero">
+      <div class="text">
+        <h1>חנות אונליין בעברית, בקוד פתוח</h1>
+        <p>פלטפורמה לחנות אונליין שמתקינים לבד, על שרת שלכם או על Vercel. הלקוחות קונים בעברית, אתם מנהלים בעברית, והקוד פתוח לכל שינוי.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/DavidMarom/kolbo">התקנה מ-GitHub</a>
+          <a class="button" href="https://kolbo-navy.vercel.app">לחנות לדוגמה</a>
+        </div>
+      </div>
+      <img class="hero-shot" src="images/store-home.webp" width="1284" height="1146" fetchpriority="high" alt="דף הבית של חנות לדוגמה שבנויה בכלבו: מוצר ראשי, קטגוריות ומוצרים חדשים">
+    </div>
+  </section>
+
+  <section class="bay bay-left" id="themes">
+    <h2>שלוש ערכות עיצוב, חנות אחת</h2>
+    <p>בוחרים ערכה בהגדרות, וכל החנות מתחלפת. המוצרים וההזמנות נשארים כמו שהם.</p>
+    <ul class="themes">
+      <li>
+        <img src="images/theme-quiet.webp" width="960" height="960" loading="lazy" alt="חנות בערכת שקט: רקע בהיר, כותרת דקה ותמונה גדולה של אגרטל">
+        <h3>שקט</h3>
+        <p>תמונות גדולות והרבה אוויר</p>
+      </li>
+      <li>
+        <img src="images/theme-colorful.webp" width="960" height="960" loading="lazy" alt="חנות בערכת צבעוני: כחול, ורוד וצהוב, עם אריח לכל קטגוריה">
+        <h3>צבעוני</h3>
+        <p>צבעים חזקים ואריחי קטגוריות</p>
+      </li>
+      <li>
+        <img src="images/theme-catalog.webp" width="960" height="960" loading="lazy" alt="חנות בערכת קטלוג: מבצעים למעלה, קטגוריות בצד וכל המוצרים בטבלה">
+        <h3>קטלוג</h3>
+        <p>כל המוצרים והמבצעים מיד</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bay bay-right" id="features">
+    <h2>מהמדף ועד המשלוח</h2>
+    <div class="split">
+      <div class="text">
+        <h3>מלאי לכל צבע ומידה</h3>
+        <p>בוחרים צבעים ומידות, וכלבו פותחת שורה לכל שילוב. לכל שורה כמות, מחיר ותמונה משלה, ומה שנגמר מופיע בחנות כאזל מהמלאי.</p>
+      </div>
+      <div class="shot"><img src="images/stock.webp" width="1122" height="921" loading="lazy" alt="טבלת מלאי: כמות נפרדת לכל שילוב של צבע ומידה, למשל 5 יחידות של שחור במידה S"></div>
+    </div>
+    <div class="split flip">
+      <div class="text">
+        <h3>קופה שמכירה את ישראל</h3>
+        <p>מחירים כולל מע״מ, בדיקה של טלפון ות״ז ישראליים, שליח, איסוף עצמי ומשלוח חינם מעל סכום. משלמים בדף של טרנזילה, ופרטי הכרטיס לא עוברים דרך החנות.</p>
+      </div>
+      <div class="shot"><img src="images/order-summary.webp" width="708" height="610" loading="lazy" alt="סיכום הזמנה: שני מוצרים, שליח עד הבית וסכום כולל של 160.50 שקלים"></div>
+    </div>
+    <div class="split">
+      <div class="text">
+        <h3>כל ההזמנות במסך אחד</h3>
+        <p>מי הזמין, מה, ואיך זה נשלח. מסמנים כשההזמנה יצאה לדרך, והזמנה שלא שולמה תוך 24 שעות מתבטלת.</p>
+      </div>
+      <div class="shot wide-shot"><img src="images/orders.webp" width="1600" height="657" loading="lazy" alt="מסך ההזמנות: לכל הזמנה מספר, תאריך, לקוח, משלוח, סכום ומצב"></div>
+    </div>
+  </section>
+
+  <section class="bay bay-left last" id="install">
+    <h2>להתקין ולפתוח</h2>
+    <div class="columns">
+      <div>
+        <h3>על שרת שלכם</h3>
+        <p>צריך Docker. קודם מורידים את הקוד ויוצרים קובץ הגדרות:</p>
+        <div class="code">
+          <pre dir="ltr" tabindex="0" role="region" aria-label="פקודות להורדת הקוד"><code>git clone https://github.com/DavidMarom/kolbo.git
+cd kolbo
+cp .env.example .env</code></pre>
+          <button type="button" hidden>העתקה</button>
+        </div>
+        <p>ממלאים בקובץ <code dir="ltr">.env</code> מייל לניהול וסיסמה של 12 תווים לפחות, ומפעילים:</p>
+        <div class="code">
+          <pre dir="ltr" tabindex="0" role="region" aria-label="פקודת ההפעלה"><code>docker compose up --build</code></pre>
+          <button type="button" hidden>העתקה</button>
+        </div>
+        <p>החנות נפתחת בכתובת <code dir="ltr">localhost:3000</code>.</p>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </div>
+      <div>
+        <h3>על Vercel</h3>
+        <p>Vercel מעתיקה את הקוד לחשבון ה-GitHub שלכם, פותחת מסד נתונים ומבקשת מייל וסיסמה לניהול. לחנות שמוכרת צריך שם מסלול Pro.</p>
+        <a class="button" href="https://github.com/DavidMarom/kolbo#run-it-on-vercel">הוראות ל-Vercel</a>
+      </div>
+      <div>
+        <h3>בלי דמי מנוי ובלי עמלה</h3>
+        <p>כלבו מופצת ברישיון GPL-3.0. משלמים רק על האחסון ועל הסליקה, והקוד ונתוני החנות נשארים אצלכם.</p>
+      </div>
+      <!-- Keep this in step with what Kolbo really does: see docs/v1-scope.md in the kolbo repository. -->
+      <div>
+        <h3>מה עוד לא מוכן</h3>
+        <p>כלבו בתחילת הדרך. עוד אין בה הפקת חשבוניות, זיכוי מתוך מסך הניהול ומיילים ללקוחות. החיבור לטרנזילה בנוי, ועדיין לא נוסה על מסוף אמיתי.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="images/logo-on-dark.svg" alt="כלבו" width="726" height="330" loading="lazy">
+  <nav aria-label="קישורים נוספים">
+    <a href="https://kolbo-navy.vercel.app">חנות לדוגמה</a>
+    <a href="https://github.com/DavidMarom/kolbo">הקוד ב-GitHub</a>
+    <a href="https://github.com/DavidMarom/kolbo/blob/main/docs/v1-scope.md">מה בתוכנית</a>
+    <a href="https://github.com/DavidMarom/kolbo/blob/main/LICENSE">רישיון GPL-3.0</a>
+  </nav>
+</footer>
+
+<script src="copy.js" defer></script>
+</body>
+</html>
