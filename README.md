@@ -10,7 +10,7 @@ npx serve .
 
 ## Deploy it
 
-The site is the Vercel project `kolbo-site`, apart from the Store's, at <https://kolbo-site.vercel.app>. Every push to `main` deploys it. There is no build command and there are no environment variables.
+The site is the Vercel project `kolbo-site`, apart from the Store's, at <https://www.kolbo-commerce.info>. Every push to `main` deploys it. There is no build command and there are no environment variables.
 
 If the address changes, update the absolute addresses in the `<head>` of `index.html` and `install.html`.
 
