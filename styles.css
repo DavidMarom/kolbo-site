@@ -540,7 +540,6 @@ pre:focus-visible {
 }
 
 .steps code,
-.variables code,
 .problems code,
 .bay p code {
   overflow-wrap: anywhere;
@@ -577,13 +576,11 @@ pre:focus-visible {
   font-size: 1.5rem;
 }
 
-.variables,
 .problems {
   max-width: 54em;
   margin: 0;
 }
 
-.variables > div,
 .problems > div {
   display: grid;
   grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
@@ -592,12 +589,10 @@ pre:focus-visible {
   border-block-start: 3px solid var(--cream);
 }
 
-.variables dt,
 .problems dt {
   font-weight: 700;
 }
 
-.variables dd,
 .problems dd {
   margin: 0;
 }
@@ -607,7 +602,6 @@ pre:focus-visible {
   .split.flip,
   .themes,
   .columns,
-  .variables > div,
   .problems > div {
     grid-template-columns: minmax(0, 1fr);
   }

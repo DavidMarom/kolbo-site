@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>התקנת כלבו על Vercel עם Neon: מדריך צעד אחר צעד</title>
-<meta name="description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ומגדירים את משתני הסביבה.">
+<meta name="description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ובוחרים מייל וסיסמה לניהול החנות.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="התקנת כלבו על Vercel עם Neon: מדריך צעד אחר צעד">
-<meta property="og:description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ומגדירים את משתני הסביבה.">
+<meta property="og:description" content="איך פותחים מסד נתונים ב-Neon, מעתיקים את מחרוזת החיבור, פורסים את כלבו על Vercel ובוחרים מייל וסיסמה לניהול החנות.">
 <meta property="og:url" content="https://www.kolbo-commerce.info/install.html">
 <meta property="og:image" content="https://www.kolbo-commerce.info/images/share.png">
 <meta property="og:image:width" content="1200">
@@ -45,8 +45,8 @@
       <li><a href="#database">פותחים מסד נתונים ב-Neon</a></li>
       <li><a href="#connection">מעתיקים את מחרוזת החיבור</a></li>
       <li><a href="#deploy">פורסים את הקוד על Vercel</a></li>
-      <li><a href="#variables">מגדירים את משתני הסביבה</a></li>
-      <li><a href="#check">בודקים ונכנסים לניהול</a></li>
+      <li><a href="#admin">בוחרים מייל וסיסמה לניהול</a></li>
+      <li><a href="#store">מגדירים את החנות והתשלומים</a></li>
     </ol>
   </section>
 
@@ -91,67 +91,52 @@
       <li><a href="https://github.com/DavidMarom/kolbo/fork">יוצרים עותק (fork) של כלבו</a> בחשבון ה-GitHub שלכם.</li>
       <li>פותחים <a href="https://vercel.com/new">פרויקט חדש ב-Vercel</a>, מחברים את חשבון ה-GitHub ובוחרים את העותק שיצרתם.</li>
       <li>משאירים את הגדרות הבנייה כמו שהן. הן כבר כתובות בקוד.</li>
-      <li>לפני שפורסים, מוסיפים תחת <span class="ui" lang="en" dir="ltr">Environment Variables</span> את שלושת <a href="#variables">משתני החובה שבשלב 4</a>.</li>
+      <li>לפני שפורסים, מוסיפים תחת <span class="ui" lang="en" dir="ltr">Environment Variables</span> משתנה אחד: בשם כותבים <code dir="ltr">DATABASE_URL</code>, ובערך מדביקים את מחרוזת החיבור מ-Neon.</li>
       <li>לוחצים על <span class="ui" lang="en" dir="ltr">Deploy</span> ומחכים שהבנייה תסתיים. הטבלאות במסד הנתונים נוצרות לבד.</li>
+      <li>ממשיכים מיד <a href="#admin">לשלב 4</a>, כדי שאף אחד לא יבחור את הסיסמה לניהול לפניכם.</li>
     </ol>
-    <div class="note">
-      <h3>יש גם דרך קצרה</h3>
-      <p>בפריסה בלחיצה אחת Vercel מעתיקה את הקוד, פותחת בעצמה מסד נתונים ב-Neon ומבקשת רק מייל וסיסמה לניהול. אם מופיעה בחירת אזור, בוחרים פרנקפורט.</p>
-      <a class="button" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo&amp;project-name=kolbo&amp;repository-name=kolbo&amp;env=ADMIN_EMAIL%2CADMIN_PASSWORD&amp;envDescription=The%20address%20and%20password%20that%20sign%20in%20to%20the%20Admin%20Panel.%20The%20password%20needs%20at%20least%2012%20characters.&amp;envLink=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo%23run-it-on-vercel&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D">פריסה בלחיצה אחת</a>
-    </div>
-  </section>
-
-  <section class="bay bay-right" id="variables">
-    <h2>4. מגדירים את משתני הסביבה</h2>
-    <p>לכל משתנה מדביקים את השם בדיוק כמו שהוא כתוב כאן, ולידו את הערך.</p>
-    <h3>חובה</h3>
-    <dl class="variables">
-      <div>
-        <dt><code dir="ltr">DATABASE_URL</code></dt>
-        <dd>מחרוזת החיבור שהעתקתם מ-Neon.</dd>
-      </div>
-      <div>
-        <dt><code dir="ltr">ADMIN_EMAIL</code></dt>
-        <dd>המייל שאיתו נכנסים לניהול החנות. לא נשלחים אליו מיילים.</dd>
-      </div>
-      <div>
-        <dt><code dir="ltr">ADMIN_PASSWORD</code></dt>
-        <dd>הסיסמה לניהול, 12 תווים לפחות. עם סיסמה קצרה יותר אי אפשר להיכנס. אין הגבלה על מספר הניחושים, אז כדאי סיסמה אקראית ממנהל סיסמאות.</dd>
-      </div>
-    </dl>
-    <h3>לתשלומים, אפשר גם אחר כך</h3>
-    <p>שלושת הערכים מגיעים מטרנזילה: מבקשים מהתמיכה מסוף ושירות API. עד שכולם מוגדרים, הקופה עובדת ומציגה הודעת שגיאה במקום טופס התשלום.</p>
-    <dl class="variables">
-      <div>
-        <dt><code dir="ltr">TRANZILA_TERMINAL</code></dt>
-        <dd>שם המסוף.</dd>
-      </div>
-      <div>
-        <dt><code dir="ltr">TRANZILA_APP_KEY</code></dt>
-        <dd>המפתח הציבורי של ה-API.</dd>
-      </div>
-      <div>
-        <dt><code dir="ltr">TRANZILA_SECRET</code></dt>
-        <dd>המפתח הסודי של ה-API.</dd>
-      </div>
-    </dl>
-    <div class="note">
-      <h3>שיניתם משתנה? פורסים מחדש</h3>
-      <p>ערך חדש נכנס לתוקף רק בפריסה הבאה. בפרויקט ב-Vercel פותחים את <span class="ui" lang="en" dir="ltr">Deployments</span>, לוחצים על שלוש הנקודות ליד הפריסה האחרונה ובוחרים <span class="ui" lang="en" dir="ltr">Redeploy</span>.</p>
-    </div>
     <div class="note">
       <h3>רק לחנות החיה</h3>
       <p>Vercel פורסת גם גרסאות ניסיון של ענפים אחרים בקוד. כדי שהן לא יעבדו על הנתונים האמיתיים, פותחים בפרויקט את <span class="ui" lang="en" dir="ltr">Environment Variables</span> ומגבילים את <code dir="ltr">DATABASE_URL</code> ל-<span class="ui" lang="en" dir="ltr">Production</span>.</p>
     </div>
+    <div class="note">
+      <h3>יש גם דרך קצרה</h3>
+      <p>בפריסה בלחיצה אחת Vercel מעתיקה את הקוד, פותחת בעצמה מסד נתונים ב-Neon ומחברת אותו לחנות, בלי להעתיק את מחרוזת החיבור. אם מופיעה בחירת אזור, בוחרים פרנקפורט. כשהפריסה מסתיימת ממשיכים <a href="#admin">לשלב 4</a>.</p>
+      <a class="button" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo&amp;project-name=kolbo&amp;repository-name=kolbo&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D">פריסה בלחיצה אחת</a>
+    </div>
   </section>
 
-  <section class="bay bay-left last" id="check">
-    <h2>5. בודקים ונכנסים לניהול</h2>
+  <section class="bay bay-right" id="admin">
+    <h2>4. בוחרים מייל וסיסמה לניהול</h2>
     <ol class="steps">
-      <li>פותחים את כתובת החנות שקיבלתם מ-Vercel ומוסיפים לה <code dir="ltr">/api/health</code>. התשובה <code dir="ltr">{"status":"ok"}</code> אומרת שהחנות מחוברת למסד הנתונים.</li>
-      <li>נכנסים ל-<code dir="ltr">/admin/sign-in</code> עם המייל והסיסמה שהגדרתם.</li>
-      <li>מוסיפים מוצר ראשון ושיטת משלוח, והחנות מוכנה להזמנות.</li>
+      <li>פותחים את כתובת החנות שקיבלתם מ-Vercel ומוסיפים לה <code dir="ltr">/admin</code>. בכניסה הראשונה נפתח המסך ״הגדרת הכניסה לניהול החנות״.</li>
+      <li>ממלאים כתובת מייל, וסיסמה של 12 תווים לפחות פעמיים. לא נשלחים מיילים לכתובת הזאת.</li>
+      <li>לוחצים על <span class="ui">שמירה וכניסה</span>. מעכשיו נכנסים לניהול עם המייל והסיסמה האלה.</li>
     </ol>
+    <div class="note">
+      <h3>עושים את זה מיד אחרי הפריסה</h3>
+      <p>עד שבוחרים סיסמה, כל מי שפותח את הכתובת הזאת יכול לבחור אותה במקומכם ולנהל את החנות. אחרי הבחירה המסך נסגר.</p>
+    </div>
+    <div class="note">
+      <h3>סיסמה שקשה לנחש</h3>
+      <p>אין הגבלה על מספר הניחושים, אז כדאי סיסמה אקראית ממנהל סיסמאות.</p>
+    </div>
+    <div class="note">
+      <h3>כבר יש לכם חנות עם <code dir="ltr">ADMIN_EMAIL</code> ו-<code dir="ltr">ADMIN_PASSWORD</code>?</h3>
+      <p>משאירים את שני המשתנים ב-Vercel, והכניסה ממשיכה לעבוד איתם כמו קודם. אם מוחקים אותם, המסך לבחירת סיסמה עלול להיפתח לכל מי שמגיע אליו.</p>
+    </div>
+  </section>
+
+  <section class="bay bay-left last" id="store">
+    <h2>5. מגדירים את החנות והתשלומים</h2>
+    <p>מכאן הכול במסך הניהול. מה ששומרים בו נכנס לתוקף מיד, בלי לפרוס מחדש.</p>
+    <ol class="steps">
+      <li>תחת <span class="ui">הגדרות</span> קובעים את שם החנות ואת הלוגו.</li>
+      <li>תחת <span class="ui">מוצרים</span> מוסיפים מוצר ראשון, ותחת <span class="ui">משלוחים</span> שיטת משלוח.</li>
+      <li>תחת <span class="ui">תשלום</span> ממלאים שלושה פרטים מטרנזילה: שם המסוף, מפתח API ומפתח סודי. מבקשים מהתמיכה של טרנזילה מסוף ושירות API.</li>
+      <li>קונים בחנות משהו קטן ובודקים שההזמנה מופיעה תחת <span class="ui">הזמנות</span> במצב ״שולמה״.</li>
+    </ol>
+    <p>אפשר לחבר את טרנזילה גם אחר כך. עד אז הקופה עובדת ומציגה הודעת שגיאה במקום טופס התשלום.</p>
     <h3>אם משהו לא עובד</h3>
     <dl class="problems">
       <div>
@@ -159,16 +144,20 @@
         <dd>פותחים אותה תחת <span class="ui" lang="en" dir="ltr">Deployments</span> וקוראים את סוף הלוג. אם השגיאה היא בחיבור למסד הנתונים, בודקים את <code dir="ltr">DATABASE_URL</code>.</dd>
       </div>
       <div>
-        <dt><code dir="ltr">/api/health</code> מחזיר <code dir="ltr">error</code></dt>
-        <dd>החנות לא מגיעה למסד הנתונים. מעתיקים שוב את המחרוזת מ-Neon, בשלמותה, ופורסים מחדש.</dd>
+        <dt>החנות או הניהול לא נפתחים</dt>
+        <dd>מוסיפים לכתובת החנות <code dir="ltr">/api/health</code>. אם התשובה היא לא <code dir="ltr">{"status":"ok"}</code>, החנות לא מגיעה למסד הנתונים. מעתיקים שוב את המחרוזת מ-Neon, בשלמותה, אל <code dir="ltr">DATABASE_URL</code> ופורסים מחדש.</dd>
       </div>
       <div>
-        <dt>אי אפשר להיכנס לניהול</dt>
-        <dd>בודקים שהסיסמה באורך 12 תווים לפחות, ושפרסתם מחדש אחרי ששיניתם אותה.</dd>
+        <dt>שכחתם את הסיסמה לניהול</dt>
+        <dd>מוסיפים ב-Vercel שני משתני סביבה, <code dir="ltr">ADMIN_EMAIL</code> ו-<code dir="ltr">ADMIN_PASSWORD</code> (12 תווים לפחות), ופורסים מחדש. מאותו רגע נכנסים רק איתם.</dd>
+      </div>
+      <div>
+        <dt>שיניתם משתנה סביבה ושום דבר לא קרה</dt>
+        <dd>ערך חדש נכנס לתוקף רק בפריסה הבאה. תחת <span class="ui" lang="en" dir="ltr">Deployments</span> לוחצים על שלוש הנקודות ליד הפריסה האחרונה ובוחרים <span class="ui" lang="en" dir="ltr">Redeploy</span>.</dd>
       </div>
       <div>
         <dt>במקום טופס התשלום יש שגיאה</dt>
-        <dd>חסר לפחות אחד משלושת המשתנים של טרנזילה.</dd>
+        <dd>פותחים בניהול את <span class="ui">תשלום</span> ובודקים ששלושת הפרטים של טרנזילה שמורים ונכונים.</dd>
       </div>
     </dl>
     <p>נתקעתם במשהו אחר? <a href="https://github.com/DavidMarom/kolbo/issues">כתבו לנו ב-GitHub</a>, בלי סיסמאות ובלי מחרוזת החיבור.</p>
