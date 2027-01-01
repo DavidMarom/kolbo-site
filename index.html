@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>כלבו: פלטפורמת eComm בקוד פתוח</title>
-<meta name="description" content="פלטפורמת קוד פתוח לחנות אונליין בעברית. מתקינים אותה מ-GitHub על שרת שלכם או על Vercel, בלי דמי מנוי ובלי עמלה.">
+<meta name="description" content="פלטפורמת קוד פתוח לחנות אונליין בעברית. מתקינים אותה בלחיצה אחת על Vercel, בלי דמי מנוי ובלי עמלה.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="כלבו: פלטפורמת eCommerce בעברית, בקוד פתוח">
-<meta property="og:description" content="מתקינים מ-GitHub על שרת שלכם או על Vercel, בלי דמי מנוי ובלי עמלה.">
+<meta property="og:description" content="מתקינים בלחיצה אחת על Vercel, בלי דמי מנוי ובלי עמלה.">
 <meta property="og:url" content="https://www.kolbo-commerce.info/">
 <meta property="og:image" content="https://www.kolbo-commerce.info/images/share.png">
 <meta property="og:image:width" content="1200">
@@ -41,10 +41,10 @@
     <div class="split hero">
       <div class="text">
         <h1>פלטפורמת eCommerce בעברית, בקוד פתוח</h1>
-        <p>פלטפורמה לחנות אונליין שמתקינים לבד, על שרת שלכם או על Vercel. הלקוחות קונים בעברית, אתם מנהלים בעברית, והקוד פתוח לכל שינוי.</p>
+        <p>פלטפורמה לחנות אונליין שמתקינים לבד, בלחיצה אחת, על Vercel. הלקוחות קונים בעברית, אתם מנהלים בעברית, והקוד פתוח לכל שינוי.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/DavidMarom/kolbo">התקנה מ-GitHub</a>
-          <a class="button" href="https://kolbo-navy.vercel.app">לחנות לדוגמה</a>
+          <a class="button primary" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo&amp;project-name=kolbo&amp;repository-name=kolbo&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D">פריסה בלחיצה אחת</a>
+          <a class="button" href="https://kolbo-shop.vercel.app">לחנות לדוגמה</a>
         </div>
       </div>
       <img class="hero-shot" src="images/store-home.webp" width="1284" height="1146" fetchpriority="high" alt="דף הבית של חנות לדוגמה שבנויה בכלבו: מוצר ראשי, קטגוריות ומוצרים חדשים">
@@ -99,34 +99,10 @@
   </section>
 
   <section class="bay bay-left last" id="install">
-    <h2>להתקין ולפתוח</h2>
+    <h2>להתקין בלחיצה אחת</h2>
+    <p>Vercel מעתיקה את הקוד לחשבון שלכם ופותחת חנות חדשה עם מסד נתונים משלה. כשהחנות באוויר, מוסיפים לכתובת שלה <code dir="ltr">/admin</code> ובוחרים מיד מייל וסיסמה לניהול. לחנות שמוכרת צריך ב-Vercel מסלול Pro.</p>
+    <a class="button primary large" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDavidMarom%2Fkolbo&amp;project-name=kolbo&amp;repository-name=kolbo&amp;stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D">פריסה בלחיצה אחת</a>
     <div class="columns">
-      <div>
-        <h3>על שרת שלכם</h3>
-        <p>צריך Docker. קודם מורידים את הקוד ויוצרים קובץ הגדרות:</p>
-        <div class="code">
-          <pre dir="ltr" tabindex="0" role="region" aria-label="פקודות להורדת הקוד"><code>git clone https://github.com/DavidMarom/kolbo.git
-cd kolbo
-cp .env.example .env</code></pre>
-          <button type="button" hidden>העתקה</button>
-        </div>
-        <p>לניסיון על המחשב שלכם אין מה לשנות בקובץ. מפעילים:</p>
-        <div class="code">
-          <pre dir="ltr" tabindex="0" role="region" aria-label="פקודת ההפעלה"><code>docker compose up --build</code></pre>
-          <button type="button" hidden>העתקה</button>
-        </div>
-        <p>החנות נפתחת בכתובת <code dir="ltr">localhost:3000</code>. בכניסה הראשונה ל-<code dir="ltr">localhost:3000/admin</code> בוחרים מייל וסיסמה לניהול.</p>
-        <p>לפני שפותחים חנות אמיתית לגולשים, קוראים <a href="https://github.com/DavidMarom/kolbo#run-it-with-docker">מה מגדירים על שרת</a>.</p>
-        <span class="visually-hidden" id="copy-status" role="status"></span>
-      </div>
-      <div>
-        <h3>על Vercel</h3>
-        <p>פותחים מסד נתונים ב-Neon, מחברים אותו לקוד ובוחרים מייל וסיסמה לניהול. המדריך עובר על כל שלב. לחנות שמוכרת צריך שם מסלול Pro.</p>
-        <a class="button large" href="install.html">
-          מדריך התקנה מלא
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
       <div>
         <h3>קוד פתוח</h3>
         <p>כלבו מופצת ברישיון GPL-3.0. הקוד הוא שלכם ללא-תשלום. אתם יכולים גם לשנות אותו לצרכים שלכם.</p>
@@ -143,14 +119,13 @@ cp .env.example .env</code></pre>
 <footer class="site-footer">
   <img src="images/logo-on-dark.svg" alt="כלבו" width="726" height="330" loading="lazy">
   <nav aria-label="קישורים נוספים">
-    <a href="https://kolbo-navy.vercel.app">חנות לדוגמה</a>
-    <a href="install.html">מדריך התקנה</a>
+    <a href="https://kolbo-shop.vercel.app">חנות לדוגמה</a>
+    <a href="#install">התקנה</a>
     <a href="https://github.com/DavidMarom/kolbo">הקוד ב-GitHub</a>
     <a href="https://github.com/DavidMarom/kolbo/blob/main/docs/v1-scope.md">מה בתוכנית</a>
     <a href="https://github.com/DavidMarom/kolbo/blob/main/LICENSE">רישיון GPL-3.0</a>
   </nav>
 </footer>
 
-<script src="copy.js" defer></script>
 </body>
 </html>

@@ -128,15 +128,6 @@ code {
   font-weight: 500;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .skip {
   position: absolute;
   inset-block-start: 8px;
@@ -385,7 +376,7 @@ nav a {
 }
 
 .button.large {
-  gap: 12px;
+  align-self: flex-start;
   min-height: 64px;
   padding-inline: 32px;
   font-size: 1.5rem;
@@ -442,7 +433,7 @@ nav a {
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(36px, 4vw, 56px);
 }
 
@@ -453,156 +444,15 @@ nav a {
   gap: 16px;
 }
 
-.code {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  color: var(--cream);
-  background: var(--ink);
-  border-radius: 18px;
-}
-
-pre {
-  margin: 0;
-  padding: 22px 26px 78px;
-  overflow-x: auto;
-  scrollbar-color: var(--mustard) transparent;
-  scrollbar-width: thin;
-  font-size: 1rem;
-  line-height: 1.9;
-  text-align: left;
-}
-
-pre:focus-visible {
-  outline-color: var(--mustard);
-  outline-offset: -6px;
-  border-radius: 18px;
-}
-
-.code button {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  min-width: 104px;
-  min-height: 44px;
-  color: var(--ink);
-  background: var(--mustard);
-  border: 0;
-  border-radius: 99px;
-  font: 700 1rem Rubik, Arial, sans-serif;
-  cursor: pointer;
-}
-
-.code button:hover {
-  background: var(--cream);
-}
-
-.code button:focus-visible {
-  outline-color: var(--cream);
-}
-
-/* The install guide */
-
-.contents,
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 38em;
-  margin: 0;
-  padding-inline-start: 1.6em;
-}
-
-.contents {
-  gap: 0;
-  font-size: 1.1875rem;
-  font-weight: 500;
-}
-
-.contents a {
-  display: inline-block;
-  padding-block: 8px;
-}
-
-.steps li {
-  padding-inline-start: 6px;
-}
-
-.contents ::marker,
-.steps ::marker {
-  color: var(--action);
-  font-weight: 700;
-}
-
-/* The name of a button or a field, as it's written on the screen. */
-.ui {
-  font-weight: 700;
-}
-
-.steps code,
-.problems code,
 .bay p code {
   overflow-wrap: anywhere;
-}
-
-.sample {
-  max-width: 46em;
-}
-
-.sample pre {
-  padding-block-end: 22px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.sample mark {
-  white-space: nowrap;
-  color: var(--mustard);
-  background: none;
-}
-
-.note {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 46em;
-  padding: clamp(20px, 2.4vw, 32px);
-  background: var(--cream);
-  border-radius: 18px;
-}
-
-.note h3 {
-  font-size: 1.5rem;
-}
-
-.problems {
-  max-width: 54em;
-  margin: 0;
-}
-
-.problems > div {
-  display: grid;
-  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
-  gap: 4px 28px;
-  padding-block: 16px;
-  border-block-start: 3px solid var(--cream);
-}
-
-.problems dt {
-  font-weight: 700;
-}
-
-.problems dd {
-  margin: 0;
 }
 
 @media (max-width: 760px) {
   .split,
   .split.flip,
   .themes,
-  .columns,
-  .problems > div {
+  .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
